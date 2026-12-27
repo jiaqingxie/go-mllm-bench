@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "elapsed_seconds": 92.68203854560852,
+  "unit_checks": {
+    "ko_creation_and_prohibition": true,
+    "legal_recapture_after_threat_response": true,
+    "multiple_group_capture": true,
+    "suicide_rule_difference": true,
+    "null_suicide_rejected": true,
+    "pass_stop": true
+  },
+  "source_moves_independently_checked": 229955,
+  "windows_checked": 9640,
+  "d4_transformed_per_ply_checks": 2784,
+  "cross_panel_pairs_checked": [
+    [
+      "static_fresh",
+      "update_representative"
+    ],
+    [
+      "static_fresh",
+      "update_validation"
+    ],
+    [
+      "static_fresh",
+      "update_train"
+    ],
+    [
+      "static_fresh",
+      "update_enriched"
+    ],
+    [
+      "update_representative",
+      "update_validation"
+    ],
+    [
+      "update_representative",
+      "update_train"
+    ],
+    [
+      "update_representative",
+      "update_enriched"
+    ],
+    [
+      "update_validation",
+      "update_train"
+    ],
+    [
+      "update_validation",
+      "update_enriched"
+    ],
+    [
+      "update_train",
+      "update_enriched"
+    ]
+  ],
+  "actual_exposure_game_overlap": 0,
+  "cross_panel_game_overlap": 0,
+  "cross_panel_d4_endpoint_overlap": 0,
+  "old_exposure_d4_endpoint_overlap": 0,
+  "old_exposure_d4_states_recomputed": 24680,
+  "natural_rule_challenge_shares_enriched_cohort": true,
+  "rule_cases_checked": 120,
+  "qualification": "Capture occupancy cross-checked with independent flood fill; historical legality checked by explicit rule predicates; no external-engine claim."
+}

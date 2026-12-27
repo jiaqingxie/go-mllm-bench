@@ -1,0 +1,8 @@
+# Install on top of an NGC PyTorch 25.02 / CUDA 12.8 image.
+# CUDA, torch, torchvision, Triton, and FlashAttention remain image-owned.
+transformers==4.57.0
+accelerate==1.7.0
+peft==0.17.1
+safetensors>=0.4.5
+pillow>=10.4
+

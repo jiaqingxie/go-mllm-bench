@@ -1,0 +1,49 @@
+{
+  "status": "frozen_audited",
+  "timestamp_utc": "2026-11-12T09:31:33.382201+00:00",
+  "seed": 20261112,
+  "source_manifest_sha256": "1739fffe9eb2db84c20584b034b6c66c201c9ebbb17f2f793006123f5d4251f1",
+  "source_static_sha256": "c1530a103deef7264d291367660a43ec64d43d2773391fa486318833c659b490",
+  "rows": 360,
+  "parent_positions": 120,
+  "source_games": 120,
+  "per_phase_side": 20,
+  "phase_definition": {
+    "early": "move_number <= 80",
+    "middle": "81 <= move_number <= 160",
+    "late": "move_number >= 161"
+  },
+  "source_available_phase_side": {
+    "('early', 'B')": 88,
+    "('middle', 'W')": 249,
+    "('late', 'W')": 140,
+    "('late', 'B')": 163,
+    "('early', 'W')": 92,
+    "('middle', 'B')": 268
+  },
+  "variants": [
+    "canonical",
+    "lineart",
+    "highcontrast"
+  ],
+  "cells": [
+    "board:image",
+    "last_move:image",
+    "katago:image"
+  ],
+  "requests_per_model": 1080,
+  "schema": "Static benchmark schema, plus original_position_id, variant, phase.",
+  "selection": "Per phase and side: smallest SHA256(seed:style:position_id), before model inference; no target fields used.",
+  "intervention": "Deterministic pointwise RGB palette map only; identical pixel dimensions and positions, no resizing/drawing/geometry/marker change. Canonical files byte-identical to source.",
+  "limitation": "Palette and contrast shift only; does not represent arbitrary photographic boards or a new geometric renderer.",
+  "checks": {
+    "all_361_cells_per_image": true,
+    "last_move_marker_polarity": true,
+    "canonical_byte_identity": true,
+    "decoded_png_equals_mapped_pixels": true,
+    "engineering_smoke_game_overlap": 0
+  },
+  "records_sha256": "79762ddd82df047f1493e9a70ef87d18a3fc749ccd9f49a6e709f2b78fd6a991",
+  "membership_sha256": "45ba37acfca8f144e9d257695e5bfb546917fee87e0c15a1d555a1354001f16e",
+  "code_sha256": "a0f23938329ff789b74e24205f28d93ff36984cd9c30dcdba8a3f1b975c0369a"
+}

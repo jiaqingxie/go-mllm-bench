@@ -1,0 +1,325 @@
+{
+  "static": {
+    "position_id": "74fd7667236b16748c659348",
+    "board": [
+      "..............B....",
+      "....WB.......WBWW..",
+      "..B.WBWW.B.B.WBBW..",
+      "..BWWWBW.....W.BWB.",
+      ".....B...B...WB.B..",
+      ".B.B........W.W.B..",
+      ".........B......BB.",
+      "..W............WBW.",
+      ".............W.WBW.",
+      ".............WBBW.W",
+      "............BW..W..",
+      "..WW......WWBB.W.W.",
+      "..B....BBBBBWBWWBW.",
+      "..B....BWW.BWWBB.BB",
+      "...W.BBWWWWB...BBWB",
+      "..BW.WBBWBW....BWW.",
+      "..BWW.WW.B.W.B.BBW.",
+      "..BBWW.....B...BWW.",
+      "..................."
+    ],
+    "to_play": "W",
+    "move_number": 133,
+    "last_move": "M2",
+    "human_next_move": "L2",
+    "target": {
+      "best_move": "N2",
+      "black_score_lead": 23.87,
+      "black_winrate": 0.9987,
+      "top_moves": [
+        "N2",
+        "L2",
+        "S15",
+        "Q14"
+      ]
+    },
+    "selection": "First record in immutable benchmark membership order; no outcome-conditioned search.",
+    "responses": {
+      "board": "{\"board\":[\"..............B....\",\"....WB.......WBWW..\",\"..B.WBWW.B.B.WBBW..\",\"..BWWWBW.....W.BWB.\",\".....B...B...WB.B..\",\".B.B........W.W.B..\",\".........B......BB.\",\"..W............WBW.\",\".............W.WBW.\",\".............WBBW.W\",\"............BW..W..\",\"..WW......WWBB.W.W.\",\"..B....BBBBBWBWWBW.\",\"..B....BWW.BWWBB.BB\",\"...W.BBWWWWB...BBWB\",\"..BW.WBBWBW....BWW.\",\"..BWW.WW.B.W.B.BBW.\",\"..BBWW.....B...BWW.\",\"...................\"]}",
+      "last_move": "{\"last_move\":\"E10\"}",
+      "human": "{\"human_next_move\":\"N1\"}",
+      "katago": "{\"best_move\":\"N1\",\"black_score_lead\":-1.01,\"black_winrate\":0.3211,\"top_moves\":[\"N1\",\"L1\",\"K1\",\"M1\",\"N2\"]}"
+    },
+    "prompts": {
+      "board": "19x19 Go. GTP columns left-to-right: ABCDEFGHJKLMNOPQRST. Rows bottom-to-top: 1 to 19. Side to play: W. Komi: 7.5. Rules: tromp-taylor (positional superko, area scoring, multi-stone self-capture allowed).\nRead every intersection. Return {\"board\":[...]} with exactly 19 strings, each exactly 19 characters long. Use B=black stone, W=white stone, .=empty. Rows run top (19) to bottom (1); characters run left (A) to right (T, skipping I). No other keys.",
+      "last_move": "19x19 Go. GTP columns left-to-right: ABCDEFGHJKLMNOPQRST. Rows bottom-to-top: 1 to 19. Side to play: W. Komi: 7.5. Rules: tromp-taylor (positional superko, area scoring, multi-stone self-capture allowed).\nLocate the last-move marker. Return {\"last_move\":\"D4\"}, replacing D4 with its coordinate, or PASS if the last move was a pass. No other keys.",
+      "human": "19x19 Go. GTP columns left-to-right: ABCDEFGHJKLMNOPQRST. Rows bottom-to-top: 1 to 19. Side to play: W. Komi: 7.5. Rules: tromp-taylor (positional superko, area scoring, multi-stone self-capture allowed). Last move: M2. History-dependent repetition-forbidden moves: none.\nPredict the single next move played by the human, not necessarily the engine optimum. Return {\"human_next_move\":\"D4\"}, replacing D4 with your prediction (or PASS). No other keys.",
+      "katago": "19x19 Go. GTP columns left-to-right: ABCDEFGHJKLMNOPQRST. Rows bottom-to-top: 1 to 19. Side to play: W. Komi: 7.5. Rules: tromp-taylor (positional superko, area scoring, multi-stone self-capture allowed). Last move: M2. History-dependent repetition-forbidden moves: none.\nPredict the fixed KataGo teacher. Return {\"best_move\":\"D4\",\"top_moves\":[\"D4\",\"Q16\"],\"black_winrate\":0.5,\"black_score_lead\":0.0}, replacing all example values. top_moves must contain 1 to 5 distinct moves ranked best first, starting with best_move. black_winrate is a probability in [0,1]. Positive black_score_lead favors Black; negative favors White. Use only these four keys."
+    }
+  },
+  "tracking": {
+    "selection": "First transition of the first game in the frozen tracking record order.",
+    "previous_id": "e0c3b8b64e639f98c950b437",
+    "current_id": "dd092ce684b448581d3dd340",
+    "previous_board": [
+      "...................",
+      "...................",
+      "...............B...",
+      "...W...............",
+      "................B..",
+      "...................",
+      "...................",
+      "...................",
+      "...................",
+      "...................",
+      "..............WWW..",
+      ".............B.B...",
+      "...................",
+      "..............W....",
+      ".............W.W...",
+      "..B.........B.W.W..",
+      ".....B....W...BBB..",
+      "............W......",
+      "..................."
+    ],
+    "current_board": [
+      "...................",
+      "...................",
+      ".....W.........B...",
+      ".B.W...............",
+      "................B..",
+      "..B................",
+      "..W................",
+      "...................",
+      "...................",
+      "...................",
+      "..............WWW..",
+      ".............B.B...",
+      "............W......",
+      "...........BW.W....",
+      "..........WBBW.W...",
+      "..B.........B.W.W..",
+      ".....B.W..W..BBBB..",
+      "............W......",
+      "..................."
+    ],
+    "moves": [
+      {
+        "side": "B",
+        "move": "O3"
+      },
+      {
+        "side": "W",
+        "move": "L5"
+      },
+      {
+        "side": "B",
+        "move": "N5"
+      },
+      {
+        "side": "W",
+        "move": "N6"
+      },
+      {
+        "side": "B",
+        "move": "M6"
+      },
+      {
+        "side": "W",
+        "move": "N7"
+      },
+      {
+        "side": "B",
+        "move": "M5"
+      },
+      {
+        "side": "W",
+        "move": "H3"
+      },
+      {
+        "side": "B",
+        "move": "C14"
+      },
+      {
+        "side": "W",
+        "move": "F17"
+      },
+      {
+        "side": "B",
+        "move": "B16"
+      },
+      {
+        "side": "W",
+        "move": "C13"
+      }
+    ],
+    "initial_response": "{\"board\":[\"...................\",\"...................\",\"...............B...\",\"...W...............\",\"................B..\",\"...................\",\"...................\",\"...................\",\"...................\",\"...................\",\"..............WWW..\",\".............B.B...\",\"...................\",\"..............W....\",\".............W.W...\",\"..B.........B.W.W..\",\".....B....W...BBB..\",\"............W......\",\"...................\"]}",
+    "neural_response": "{\"board\":[\"...................\",\"..................\",\"...............B..\",\"...W...........B..\",\"...................\",\"...................\",\"...................\",\"...................\",\"...................\",\"...................\",\"..............WWW..\",\".............B.B...\",\".................W.\",\"..............W....\",\".............W.W...\",\"..B.......B.W.W....\",\".....B....W...BB..\",\".............W.....\",\"...................\"]}",
+    "neural_prompt": "Update a carried 19x19 Go board after the following ordered observed moves. GTP columns left-to-right: ABCDEFGHJKLMNOPQRST; rows bottom-to-top: 1 to 19. Rules: tromp-taylor, positional superko, area scoring, multi-stone self-capture allowed. Apply placements and all captures. Do not choose a move.\nYour previous board report (may contain errors):\n{\"board\":[\"...................\",\"...................\",\"...............B...\",\"...W...............\",\"................B..\",\"...................\",\"...................\",\"...................\",\"...................\",\"...................\",\"..............WWW..\",\".............B.B...\",\"...................\",\"..............W....\",\".............W.W...\",\"..B.........B.W.W..\",\".....B....W...BBB..\",\"............W......\",\"...................\"]}\nObserved moves in order: B O3, W L5, B N5, W N6, B M6, W N7, B M5, W H3, B C14, W F17, B B16, W C13. Side to play after all moves: B.\nReturn the updated board as JSON with exactly one key board, containing exactly19 strings of19 characters, top-to-bottom; B=black, W=white, .=empty. No other keys or commentary.",
+    "row_lengths": [
+      19,
+      18,
+      18,
+      18,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      18,
+      19,
+      19
+    ],
+    "changed_points": [
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        16,
+        13
+      ]
+    ]
+  },
+  "renderer": {
+    "selection": "First frozen-order pair with an exact source response and schema-valid dynamic response; illustrative, outcome-conditioned.",
+    "membership_index": 2,
+    "position_id": "243d186839d908f1943f4e44",
+    "board": [
+      "...................",
+      "...WWBW.B..........",
+      "..BWBWWWBW..W......",
+      "...WBBBBWW.W...B...",
+      ".WW.....BBB........",
+      "..BB.B.............",
+      "...................",
+      "...................",
+      "...W.W.W...........",
+      ".........B.....B...",
+      "...................",
+      "..BB..W.W.B........",
+      "..WB...............",
+      "..WB..B............",
+      "..W................",
+      "...............B...",
+      "...W...............",
+      "...................",
+      "..................."
+    ],
+    "source_response": "{\"board\":[\"...................\",\"...WWBW.B..........\",\"..BWBWWWBW..W......\",\"...WBBBBWW.W...B...\",\".WW.....BBB........\",\"..BB.B.............\",\"...................\",\"...................\",\"...W.W.W...........\",\".........B.....B...\",\"...................\",\"..BB..W.W.B........\",\"..WB...............\",\"..WB..B............\",\"..W................\",\"...............B...\",\"...W...............\",\"...................\",\"...................\"]}",
+    "dynamic_response": "{\"board\":[\"...................\",\"...WWBW.B..........\",\"..BWBWWWBW.W.......\",\"...WBBBBWW.W.......\",\"...WBBBWW.W...B....\",\".WW.....BBB........\",\"..BB.B.............\",\"...................\",\"...W.W.W...........\",\".........B.....B...\",\"...................\",\"..BB..W.W.B........\",\"..WB...............\",\"..WB..B............\",\"..W................\",\"..............B....\",\"...W...............\",\"...................\",\"...................\"]}",
+    "dynamic_errors": 26,
+    "source_image_sha256": "a11ae54e97c54c1f6edf4a2810ae7699a5a0f1d29965b489dd74cdd4664abb4f",
+    "dynamic_image_sha256": "7dc3f5e9be58e304d86bb20fdc9d87fcf05472118cef3e8e4b16d2b4bfd49f0e"
+  },
+  "action": {
+    "selection": "First recorded B3 visual/raw episode, paired with same start and color in syntax/legal arms.",
+    "position_id": "834d2b7747a967604e3a5493",
+    "board": [
+      ".....WWWB..BB.W.W..",
+      "WW.W.WBBBBB..BWWWWB",
+      "BWWWWBBW.WB.BBWBWB.",
+      "BBBWBWB.W.B.BWWBBBB",
+      ".B.BBWWW..BBW.WWWB.",
+      "..B.B.....BWWW.WBB.",
+      ".BWWBW.....BBBWWWB.",
+      ".BBWWBB.W...BWW.BB.",
+      "BBBW.WBB.B..BBWWWBB",
+      "WBWWWB.B...BBWW..WB",
+      "WW..WBB....BWB..W.W",
+      "....WB...BBWW......",
+      "....WB..BWWW.......",
+      "....WBWB.B.W.WW....",
+      "..W.WWBBBWWWWBBWW..",
+      "...WBWB.WW.WB..BW.W",
+      "..BWBB.BWBWBB..BWWB",
+      ".WWWWB.BWBBB...BBBB",
+      "...WBB.WWWB........"
+    ],
+    "agent_color": "B",
+    "arms": {
+      "raw": {
+        "response": "{\"move\": \"O18\"}",
+        "prompt": "Play one move in 19x19 Go. You are B. Komi: 7.5. Rules: Tromp-Taylor, positional superko, area scoring, multi-stone suicide permitted. GTP columns ABCDEFGHJKLMNOPQRST left to right; rows 1 to 19 bottom to top. Last move: P19. Accepted actions since this episode started: []. Initial earlier move history is not shown.\nReturn strict JSON with the sole key move. Its value is your chosen legal GTP coordinate or PASS. No commentary or example answers.",
+        "move": "O18",
+        "legal": false,
+        "accepted_plies": 0,
+        "termination": "invalid_final_action"
+      },
+      "syntax": {
+        "response": "{\"move\":\"O18\"}",
+        "prompt": "Play one move in 19x19 Go. You are B. Komi: 7.5. Rules: Tromp-Taylor, positional superko, area scoring, multi-stone suicide permitted. GTP columns ABCDEFGHJKLMNOPQRST left to right; rows 1 to 19 bottom to top. Last move: P19. Accepted actions since this episode started: []. Initial earlier move history is not shown.\nReturn strict JSON with the sole key move. Its value is your chosen legal GTP coordinate or PASS. No commentary or example answers.",
+        "move": "O18",
+        "legal": false,
+        "accepted_plies": 0,
+        "termination": "invalid_final_action"
+      },
+      "legal": {
+        "response": "{\"move\":\"O19\"}",
+        "prompt": "Play one move in 19x19 Go. You are B. Komi: 7.5. Rules: Tromp-Taylor, positional superko, area scoring, multi-stone suicide permitted. GTP columns ABCDEFGHJKLMNOPQRST left to right; rows 1 to 19 bottom to top. Last move: P19. Accepted actions since this episode started: []. Initial earlier move history is not shown.\nReturn strict JSON with the sole key move. Its value is your chosen legal GTP coordinate or PASS. No commentary or example answers.",
+        "move": "O19",
+        "legal": true,
+        "accepted_plies": 105,
+        "termination": "wall_time_cap"
+      }
+    },
+    "image_sha256": "de6687781c331066ce7c5f7dabc5a09080f4a6da3a31924fe71e70d056a387d4"
+  },
+  "sources_sha256": {
+    "artifacts/go_mllm_bench_v1/records.jsonl": "d685cda31ae427b6aa5c56b31bee336fa57bd9cf9c7f794c99674d5e78c3437f",
+    "artifacts/reports/adapted300_seed42_20260907_v1/sources/20k_B3_seed42/predictions.jsonl": "f90b8e3ddc1567b5e20fc08605c6bff230634217861625809435fe1e2bf70b28",
+    "artifacts/adapted300_seed42_v1_20260906/requests.jsonl": "73ab489ad3425d08ff994d20516edf162831a2be838d147fbf0db159f3673f9a",
+    "artifacts/tracking_pilot6_v1_20260906/records.jsonl": "f15cee4037a32d26efb8db219ec9cf822c06f96c52f8ba4852c730ee569714ed",
+    "runtime/checkpoints/scale20k_3seed_v1_0906/B3/seed42/tracking/predictions.jsonl": "b3147abcd3d3ba020351dce4906d62e05b7e2867b3c816da186da648ece742d4",
+    "runtime/releases/interface_repair_20260914_v1/interface_records.jsonl": "ffd0053b11821124083ac512d09f5687392c377cf844713f1e852018b72b7eca",
+    "runtime/artifacts/runs/interface_repair_20260914/B3_interface/interface_predictions.jsonl": "765bacc714ab225060dc9945de4130b600416ddaa492fa2ab09f2840da326e9a",
+    "runtime/releases/interface_repair_20260914_v1/play_records.jsonl": "d36bf9046fa483c8e2888283a805b2ce27e1572f512a16cc7c7ee6b3f743a063",
+    "runtime/artifacts/runs/interface_repair_20260914/B3_play/episodes.jsonl": "5c42c1b9d2b1b0262b0c5ac7200c53efba3fefbec653b7c76377bb8b498add50",
+    "runtime/artifacts/runs/interface_repair_20260914/B3_play/episodes/834d2b7747a967604e3a5493_B_vision_raw/predictions.jsonl": "c4dcbc0918c2c91082fc472ebb25578e188f3f30223a510c71094a8f0b2ca1e3",
+    "runtime/artifacts/runs/interface_repair_20260914/B3_play/episodes/834d2b7747a967604e3a5493_B_vision_syntax/predictions.jsonl": "3c09e431c53cec9ad1f2d25ec3cd32f3534179464f3c39d7ca94e7612dbcd403",
+    "runtime/artifacts/runs/interface_repair_20260914/B3_play/episodes/834d2b7747a967604e3a5493_B_vision_legal/predictions.jsonl": "2a4918475e9014d0be85316aef6a23f6369f041f333910e37980c886c004bcff"
+  },
+  "new_model_calls": 0,
+  "note": "Questions may be excerpted for display; model responses are saved outputs. Independent task queries are not a multi-turn conversation."
+}

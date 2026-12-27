@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "go-mllm-bench"
+version = "1.0.0"
+description = "Go-MLLM-Bench: Perception, Decisions, and State Updates in 19x19 Go (ICLR 2027)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Jiaqing Xie" },
+  { name = "Ziheng Chi" },
+  { name = "Shifan Zhao" },
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "sgfmill==1.1.1"]
+audit = ["sgfmill==1.1.1", "pillow>=10.4", "numpy>=1.26"]
+dataset = ["huggingface_hub>=0.24"]
+
+[project.urls]
+Homepage = "https://github.com/jiaqingxie/go-mllm-bench"
+Dataset = "https://huggingface.co/datasets/jiaxie/go-mllm-bench"
+
+[project.scripts]
+go-mllm-bench = "go_mllm_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = [".", "src", "scripts"]

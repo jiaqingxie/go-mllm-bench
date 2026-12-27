@@ -1,0 +1,30 @@
+{
+  "version": "go-mllm-rebuttal-update-v1",
+  "destinations": [
+    "update_train.jsonl",
+    "update_validation.jsonl",
+    "update_representative.jsonl",
+    "update_enriched.jsonl",
+    "rule_history_challenge.jsonl",
+    "static_fresh.jsonl"
+  ],
+  "fields": {
+    "id": "unique record ID",
+    "source_game_id": "source game identity, synthetic:<id> for constructed cases",
+    "parent_scenario_id": "cluster for related history/rule conditions",
+    "split": "train|validation|representative|enriched|rule_history",
+    "previous_board": "19 top-to-bottom strings of 19 B/W/. cells",
+    "side_to_play": "player BEFORE supplied actions",
+    "moves": "ordered list of {color:B|W,coord:GTP|PASS}",
+    "next_board": "same shape as previous_board",
+    "next_side_to_play": "player AFTER accepted actions",
+    "history": "authentic ordered prefix before previous_board (or explicit constructed history)",
+    "initial_stones": "setup list, empty for natural histories",
+    "rules": "expanded JSON",
+    "rule_name": "tromp-taylor for ordinary train/validation/test",
+    "komi": 7.5,
+    "per_ply_events": "moves, opponent/self removals, ko_before/after, previous/next hashes",
+    "source_kind": "natural_sgf_prefix|synthetic_setup",
+    "provenance": "newly reserved from unused source-training pool for test data"
+  }
+}

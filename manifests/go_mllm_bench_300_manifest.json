@@ -1,0 +1,207 @@
+{
+  "created_utc": "2026-09-06T04:30:49.640362+00:00",
+  "protocol": "0.2-dev",
+  "cells": [
+    "board:image",
+    "last_move:image",
+    "human:image",
+    "human:board_text",
+    "human:sgf",
+    "katago:image",
+    "katago:board_text",
+    "katago:sgf"
+  ],
+  "max_new_tokens": {
+    "board": 1024,
+    "last_move": 256,
+    "human": 256,
+    "katago": 512
+  },
+  "code_sha256": {
+    "src/go_mllm_bench/__init__.py": "38c028363ac5f040ab85cd77591fe496a32dad7a52329aea6a58a93bd902e516",
+    "src/go_mllm_bench/__main__.py": "e014c07c71c5daede3fe8520fd696eaaed07cb19d77c01c14147273d0f9ed71b",
+    "src/go_mllm_bench/cli.py": "d3ce463129026457b01008498770dbdbfa589379bdf8aab24c8ad69b6f0f44d6",
+    "src/go_mllm_bench/data.py": "15e61a4113ffd6e136a8c8ee1af6779b6abe018c35a26d266cae468bd03ecf9c",
+    "src/go_mllm_bench/export.py": "d25ecafdf0168fe8a11bb3c3988ba29c8264598bc16f81d1948a9791cf9f936c",
+    "src/go_mllm_bench/hf_inference.py": "bfb593ccf5aa8b20544f2f7080874e10c20be257517082be8e5921d456ad9f9d",
+    "src/go_mllm_bench/inference.py": "979093b31aecc5ca35bb549029ce4df2a6f7a69ae7e87808e97a26be9cf28012",
+    "src/go_mllm_bench/metrics.py": "7133e5b57d68b39c93895c282b7230ddc7ec06f514a0d32aa14957629f027c41",
+    "src/go_mllm_bench/prompts.py": "89d1f86b0d7ae26eae9b8398887518e59954bbd6329c0706f93401690679a4f9",
+    "src/go_mllm_bench/protocol_v02.py": "bfee998051213d419860ea9c149a3d60452debe011b2a0b4cf4a7cf6620d1772",
+    "src/go_mllm_bench/rules_v02.py": "0d537b9a117fba3af5a09bd49ff17f693ccd9f37d32ed313574e6a22fa4842c9",
+    "src/go_mllm_bench/utils.py": "ebe885b72b4ea56e044539618a00eeca5d95054a29dce0dd187920d240fb65e7",
+    "scripts/run_frozen_matrix.py": "e6a06d59a9835dd1e9fe4fe64c2fc21451b85011b0aea6a49497e2a734f95f45",
+    "scripts/build_frozen_static.py": "3b5c4ee80db243828e13dd01f9c371fc40a71827dbfa9199ce5f9e4b4fe57b08"
+  },
+  "authorization_sha256": "77fceb44401ea8390429dd187bc0d63a1ba5399e38bdcd34b7f0b1b93d0f9209",
+  "authorization": {
+    "version": "go-mllm-bench-300-v1",
+    "authorized_utc_date": "2026-09-06",
+    "authorization": "User explicitly requests merging the existing 200 and additional 100 into one Go-MLLM-Bench, submitting the missing additional cases, and updating Overleaf.",
+    "games": 300,
+    "tasks": 4,
+    "cells": 8,
+    "requests_per_model": 2400,
+    "models": [
+      "Qwen3-VL-4B-Instruct",
+      "Qwen3-VL-8B-Instruct",
+      "InternVL3_5-4B-HF",
+      "InternVL3_5-8B-HF",
+      "gpt-5.6-terra",
+      "gemini-3.8-flash",
+      "qwen3.8-flash"
+    ],
+    "additional100_scoring_authorized": true,
+    "additional100_is_hidden_confirmation": false,
+    "reporting": "Primary table uses the identical merged 300 games for every complete model. Core200/addition100 breakdowns document composition only, not independent confirmation.",
+    "training_exclusion": "All 300 remain excluded from supervised training and checkpoint selection; do not claim future blind confirmation on the now-open addition100.",
+    "reuse": "Preserve original manifests and raw answers; only missing transport-success outputs may be requested. Never retry because an answer is incorrect or malformed.",
+    "excluded": [
+      "glm",
+      "new independent test games",
+      "agent games",
+      "external benchmark sweeps"
+    ]
+  },
+  "scoring_enabled": true,
+  "hidden_confirmation": false,
+  "label_acceptance": "provider-confirmed fixed references; not independent source certification",
+  "qualification": "Development-exposed same-source benchmark; no blind confirmation claim",
+  "source_manifests": {
+    "core200": "360dd4ca954a4aa3f4a09b8f3e30e4f6ecdf45c05a3de77a2f9c205d2011faa8",
+    "addition100": "6bd54c79573aab7768ad732e63e089ebce3d10129cfd8c942c603a12d7808251"
+  },
+  "source_records": {
+    "core200": "84d7681214963c223c126b8a8cee14970e904d04be96a633c5f66013e112756c",
+    "addition100": "435b3d7f5e390b9c8094bdbe6cf972ccae0d6bc35bf62eee6d3d7485775a33da"
+  },
+  "builder_sha256": "ccfb7dc384c87b27f2c8f43a05aa0b871cbc29c8ce638343c65e687a4bc50cff",
+  "name": "Go-MLLM-Bench",
+  "version": "300-v1",
+  "records": 300,
+  "games": 300,
+  "requests": 2400,
+  "records_sha256": "d685cda31ae427b6aa5c56b31bee336fa57bd9cf9c7f794c99674d5e78c3437f",
+  "requests_sha256": "73ab489ad3425d08ff994d20516edf162831a2be838d147fbf0db159f3673f9a",
+  "membership_sha256": "2e17edcddb15baba14bf38df4ed66920d21a5878c3adbe4d75babdaaf9dd41b9",
+  "addition_manifest_sha256": "2bb00ceaa672829c3518cae12a37e3cb56d35e78a9c7e5e32324777e4bc08d2b",
+  "statistics": {
+    "core200": {
+      "positions": 200,
+      "games": 200,
+      "phase": {
+        "middle": 94,
+        "opening": 69,
+        "late": 37
+      },
+      "side": {
+        "W": 88,
+        "B": 112
+      },
+      "move_min": 20,
+      "move_max": 267,
+      "stones_min": 20,
+      "stones_max": 252,
+      "stones_median": 102.5,
+      "teacher_candidates": {
+        "1": 12,
+        "2": 16,
+        "3": 20,
+        "4": 31,
+        "5": 121
+      },
+      "teacher_visits": {
+        "64": 200
+      },
+      "human_equals_teacher_best": 80,
+      "human_pass": 0,
+      "teacher_best_pass": 0,
+      "history_repetition_positions": 0,
+      "rules": {
+        "tromp-taylor": 200
+      },
+      "komi": {
+        "7.5": 200
+      },
+      "image_sizes": "768 x 768, one standard renderer"
+    },
+    "addition100": {
+      "positions": 100,
+      "games": 100,
+      "phase": {
+        "late": 63,
+        "middle": 6,
+        "opening": 31
+      },
+      "side": {
+        "B": 38,
+        "W": 62
+      },
+      "move_min": 24,
+      "move_max": 270,
+      "stones_min": 24,
+      "stones_max": 254,
+      "stones_median": 182.0,
+      "teacher_candidates": {
+        "1": 9,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 61
+      },
+      "teacher_visits": {
+        "64": 100
+      },
+      "human_equals_teacher_best": 56,
+      "human_pass": 0,
+      "teacher_best_pass": 0,
+      "history_repetition_positions": 0,
+      "rules": {
+        "tromp-taylor": 100
+      },
+      "komi": {
+        "7.5": 100
+      },
+      "image_sizes": "768 x 768, one standard renderer"
+    },
+    "combined300": {
+      "positions": 300,
+      "games": 300,
+      "phase": {
+        "middle": 100,
+        "opening": 100,
+        "late": 100
+      },
+      "side": {
+        "W": 150,
+        "B": 150
+      },
+      "move_min": 20,
+      "move_max": 270,
+      "stones_min": 20,
+      "stones_max": 254,
+      "stones_median": 117.5,
+      "teacher_candidates": {
+        "1": 21,
+        "2": 26,
+        "3": 30,
+        "4": 41,
+        "5": 182
+      },
+      "teacher_visits": {
+        "64": 300
+      },
+      "human_equals_teacher_best": 136,
+      "human_pass": 0,
+      "teacher_best_pass": 0,
+      "history_repetition_positions": 0,
+      "rules": {
+        "tromp-taylor": 300
+      },
+      "komi": {
+        "7.5": 300
+      },
+      "image_sizes": "768 x 768, one standard renderer"
+    }
+  }
+}

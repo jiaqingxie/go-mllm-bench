@@ -123,17 +123,29 @@ For Qwen3-VL LoRA training and local BF16 GPU inference, install the pinned GPU 
 
 ### 2. Download & Verify Datasets
 
+Load directly with Hugging Face `datasets` (supports the interactive Dataset Viewer with rendered board images, Q, A, and actions across all 11 subsets):
+
+```python
+from datasets import load_dataset
+
+bench = load_dataset("jiaxie/go-mllm-bench", "benchmark_300", split="test")
+train_20k = load_dataset("jiaxie/go-mllm-bench", "train_static_sft", split="train_20k")
+state_upd = load_dataset("jiaxie/go-mllm-bench", "state_updates", split="train")
+```
+
+Or download the full local dataset checkout for evaluation/LoRA scripts:
+
 ```bash
 # Download benchmark splits only (~200 MB)
 python scripts/download_dataset.py --subset benchmark --local-dir ./datasets/go-mllm-bench
 
-# Download benchmark + all nested training cohorts (~2.1 GiB)
+# Download benchmark + all nested training cohorts (~2.4 GiB)
 python scripts/download_dataset.py --subset all --local-dir ./datasets/go-mllm-bench
 
-# Unpack the 4 shared training image tar shards (20,120 PNGs)
+# Optional: extract the 20,120 training/val PNGs from Parquet for legacy JSONL training scripts
 python ./datasets/go-mllm-bench/unpack_training_media.py --dataset-dir ./datasets/go-mllm-bench
 
-# Verify SHA-256 checksums and all record/image links
+# Verify SHA-256 checksums, Parquet viewer splits, and all record/image links
 python scripts/verify_dataset.py --dataset-dir ./datasets/go-mllm-bench --require-all
 ```
 

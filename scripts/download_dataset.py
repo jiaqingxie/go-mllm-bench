@@ -10,7 +10,9 @@ DEFAULT_REPO_ID = "jiaxie/go-mllm-bench"
 
 SUBSET_PATTERNS = {
     "benchmark": ["README.md", "SHA256SUMS.txt", "verify_dataset.py", "benchmark/**"],
-    "training": ["README.md", "SHA256SUMS.txt", "verify_dataset.py", "training/**"],
+    "training": ["README.md", "SHA256SUMS.txt", "verify_dataset.py", "unpack_training_media.py",
+                 "training/**", "data/train_static_sft/**", "data/state_updates/train-*.parquet",
+                 "data/state_updates/validation-*.parquet"],
     "all": None,
 }
 

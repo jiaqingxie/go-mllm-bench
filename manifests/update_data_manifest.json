@@ -1,0 +1,56 @@
+{
+  "status": "frozen_audited",
+  "smoke": false,
+  "seed": 20261112,
+  "source_gap_histogram": {
+    "12": 2,
+    "9": 1,
+    "11": 2,
+    "17": 1,
+    "3": 5,
+    "5": 3,
+    "2": 12,
+    "6": 3,
+    "4": 6,
+    "1": 21,
+    "8": 1,
+    "7": 1,
+    "10": 1,
+    "16": 1
+  },
+  "provenance": "newly reserved from unused source-training pool",
+  "qualification": [
+    "No fresh upstream-test claim; source-training pool reserved after actual exposure exclusion.",
+    "Natural SGFs are retained prefixes, not complete games; no invented future moves.",
+    "Synthetic suicide cases share one motif and are not natural games.",
+    "Full-history ancestors may share early openings; scored endpoints and game/prefix families are separated."
+  ],
+  "version": "go-mllm-bench-public-updates-v1",
+  "data": {
+    "update_train": {
+      "rows": 8000,
+      "source_games": 400,
+      "sha256": "09fc0413054b83e3aca0e2c0ee0bb2a43eaf133b75f4c7d57c406fa69d0624e0"
+    },
+    "update_validation": {
+      "rows": 800,
+      "source_games": 80,
+      "sha256": "91871b7f13fe243fdcafc8347597250809dd629b480d572b1e8188a7a9fed3f1"
+    },
+    "update_enriched": {
+      "rows": 240,
+      "source_games": 102,
+      "sha256": "2de6f53c52190e662801df093e5a5d442d2dc5156d25f5ca9b209848163f47c4"
+    },
+    "update_representative": {
+      "rows": 600,
+      "source_games": 120,
+      "sha256": "60542df49cc7482225686253401a8500627101b1d1df8725bb61148855c66a84"
+    },
+    "rule_history_challenge": {
+      "rows": 120,
+      "source_games": 60,
+      "sha256": "5e6b46cc96db1748c7c3f42a289f8f3d48ddddbd2ff6af470c4b06d5c01301c3"
+    }
+  }
+}

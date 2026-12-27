@@ -1,0 +1,26 @@
+{
+  "files_sha256": {
+    "experiments/adapted_policy_20260914.py": "c1bca5fa600ddf1a6bcfc4a33acd78514526e766fd7a59acce97037b2eacff25",
+    "experiments/format_controls_20260926.py": "0234c6fa77bb565ae110c72090d70e3215ca3db170ad10216ba162425c5648cd",
+    "experiments/native_policy.py": "a54753ea2929bb60484faee91621dd90b37e54277ee38425cd5a39f4b02ad205",
+    "experiments/native_supervision.py": "47a754e7a38c23a1797f8213f2ce08e6d5afbe1d4c004d083b3dd1045bfe1c19",
+    "manifests/update_data_manifest.json": "14ccb534453eec6009b4ac04c63cf53ecc80319626443087669708daf9692e97",
+    "scripts/report_scoring_v02.py": "6007a5bf765835e04ba9c355bf24402c3da784196df238368f5c90c2d7b5047e",
+    "scripts/run_tracking_pilot.py": "883b5457d36e4710055ce5bd9545c159c8c3f7f3573c6c009658bdee6090b2b9",
+    "scripts/train_native_pilot.py": "bf12bef4bf4ae5021fe36ae7a75c6f1037a0016d8f780c031a9c81e913d85aa9",
+    "src/go_mllm_bench/__init__.py": "ca2f2330d75ea2fb8cbf4ab62b6fa7cc88aaf668dc7de39cb4586b68c283fa5a",
+    "src/go_mllm_bench/__main__.py": "e014c07c71c5daede3fe8520fd696eaaed07cb19d77c01c14147273d0f9ed71b",
+    "src/go_mllm_bench/cli.py": "53e5de3b059abe3e0602cb7cae1971aa2e87c9cd3a0301c8d2ed8f7484d6677b",
+    "src/go_mllm_bench/data.py": "15e61a4113ffd6e136a8c8ee1af6779b6abe018c35a26d266cae468bd03ecf9c",
+    "src/go_mllm_bench/export.py": "d25ecafdf0168fe8a11bb3c3988ba29c8264598bc16f81d1948a9791cf9f936c",
+    "src/go_mllm_bench/frozen.py": "02dae4cee55bb2cf65c2bb5263ef97063ecba50db7f22e90ceba068b0ca3e61b",
+    "src/go_mllm_bench/hf_inference.py": "b9895741cc21c71f7f09633cf3acba19c20d1bafd1f9850008d937ce4b5b0403",
+    "src/go_mllm_bench/inference.py": "9a6b548d7c0ca58a256d1372c226177672d1fd9de5a3e0402d149a5a2e53b958",
+    "src/go_mllm_bench/metrics.py": "9a8f0c906221e0815da398ce09c0c08461d4517b44b15daf6de4476a23cef9ed",
+    "src/go_mllm_bench/prompts.py": "e3df9bb210fceedd8d8f24c2b6ee2b2d45d189420db9a9657421c400fd49e93f",
+    "src/go_mllm_bench/protocol_v02.py": "bfee998051213d419860ea9c149a3d60452debe011b2a0b4cf4a7cf6620d1772",
+    "src/go_mllm_bench/rules_v02.py": "0d537b9a117fba3af5a09bd49ff17f693ccd9f37d32ed313574e6a22fa4842c9",
+    "src/go_mllm_bench/utils.py": "ebe885b72b4ea56e044539618a00eeca5d95054a29dce0dd187920d240fb65e7"
+  },
+  "version": "1.0.1"
+}

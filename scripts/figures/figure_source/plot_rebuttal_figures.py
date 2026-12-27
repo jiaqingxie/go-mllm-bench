@@ -1,13 +1,4 @@
-"""Reproduce the Go-MLLM-Bench rebuttal figures strictly from raw CSV artifacts.
-
-Reads only verified experiment summary CSVs (no synthetic data or RNG calls):
-  - artifacts/rebuttal_20261112/statistics/original300_with_seeds_20261114_011707/seed_summary.csv
-  - artifacts/rebuttal_20261112/update_analysis/snapshots/20261114T011712.707682Z/per_seed_and_arm_metrics.csv
-
-Outputs (PDF + PNG):
-  - figures/rebuttal_seed_replication.{pdf,png}
-  - figures/rebuttal_direct_update.{pdf,png}
-"""
+"""Reproduce Figures 9 and 10 from the released subsets of the two summary CSVs."""
 
 from __future__ import annotations
 
@@ -21,9 +12,8 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent.parent
-REBUTTAL_ROOT = ROOT.parent / "rebuttal_20261112"
-SEED_CSV = REBUTTAL_ROOT / "statistics/original300_with_seeds_20261114_011707/seed_summary.csv"
-UPDATE_CSV = REBUTTAL_ROOT / "update_analysis/snapshots/20261114T011712.707682Z/per_seed_and_arm_metrics.csv"
+SEED_CSV = ROOT / "figure_source" / "seed_summary.csv"
+UPDATE_CSV = ROOT / "figure_source" / "per_seed_and_arm_metrics.csv"
 FIG_DIR = ROOT / "figures"
 
 BLUE = "#2673d1"
@@ -196,6 +186,7 @@ def plot_direct_update() -> None:
 
 
 if __name__ == "__main__":
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     plot_seed_replication()
     plot_direct_update()
     print("Wrote rebuttal_seed_replication.{pdf,png} and rebuttal_direct_update.{pdf,png}")

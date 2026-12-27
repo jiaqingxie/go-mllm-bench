@@ -5,7 +5,6 @@ from run_interface_repair_20260914 import action,move_prompt,episode,ALL_ACTIONS
 from experiments.agent_environment import GoEnvironment
 from go_mllm_bench.rules_v02 import board_rows
 from go_mllm_bench.utils import iter_jsonl
-from pathlib import Path
 
 class CharacterTokenizer:
     def encode(self,s,add_special_tokens=False):return list(map(ord,s))
@@ -52,11 +51,8 @@ class FakeEngine:
     def board(self):return board_rows(self.env.board)
 
 @pytest.mark.parametrize('constraint',['raw','syntax','legal'])
-def test_constraint_access_and_no_fake_win_at_cap(tmp_path,constraint):
-    root=Path(__file__).resolve().parents[1]
-    path=root/'artifacts/agent_pilot5_v1_20260906/records.jsonl'
-    if not path.exists():
-        pytest.skip('Requires downloaded dataset artifact')
+def test_constraint_access_and_no_fake_win_at_cap(tmp_path,constraint,release_path):
+    path=release_path("benchmark/closedloop_5/records.jsonl", "agent_pilot5_v1_20260906/records.jsonl")
     ref=next(iter_jsonl(path))
     env=GoEnvironment.from_record(ref)
     expected=None if constraint=='raw' else set(ALL_ACTIONS if constraint=='syntax' else env.legal_moves())

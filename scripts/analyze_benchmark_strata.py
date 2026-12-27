@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cost-free exploratory strata and chance anchors from a saved300-game report."""
+"""Exploratory strata and chance baselines from a saved 300-game report."""
 import argparse
 import json
 from pathlib import Path
@@ -7,19 +7,23 @@ import numpy as np
 from go_mllm_bench import protocol_v02 as protocol
 from go_mllm_bench.utils import iter_jsonl,sha256_file
 import report_scoring_v02 as scoring
-from build_paper_results import indicators
 
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--report',required=True)
+    p.add_argument('--records', type=Path, help='Path to the 300-game records.jsonl')
     p.add_argument('--output',required=True); args=p.parse_args()
     source=Path(args.report); out=Path(args.output)
     if out.exists():
         raise ValueError('New snapshot required')
     report=json.loads((source/'report.json').read_text())
     root=Path(__file__).resolve().parents[1]
-    records=list(iter_jsonl(root/'artifacts/go_mllm_bench_v1/records.jsonl'))
-    assert sha256_file(root/'artifacts/go_mllm_bench_v1/records.jsonl')==report['records_sha256']
+    record_path=args.records or root/'datasets/go-mllm-bench/benchmark/go_mllm_bench_300/records.jsonl'
+    if args.records is None and not record_path.exists():
+        record_path=root/'artifacts/go_mllm_bench_v1/records.jsonl'
+    if sha256_file(record_path)!=report['records_sha256']:
+        raise ValueError('Benchmark records do not match the saved report')
+    records=list(iter_jsonl(record_path))
     groups={
         'opening':[r for r in records if r['move_number']<=80],
         'middle':[r for r in records if 80<r['move_number']<=180],
@@ -44,7 +48,8 @@ def main():
                 details[slug].setdefault(name,{})[cell]=scoring.score(subset,[r for r in real if r['position_id'] in ids],task)['metrics']
             by_id={r['position_id']:r for r in rows}
             counts=dict.fromkeys(('transport_missing','invalid_json','invalid_schema','valid_wrong','valid_correct'),0)
-            indicator={'board':'board_em','last_move':'marker','human':'human','katago':'hit'}[task]
+            indicator={'board':'exact_board_accuracy','last_move':'last_move_accuracy',
+                       'human':'human_next_move_accuracy','katago':'teacher_top5_hit'}[task]
             for record in records:
                 row=by_id[record['position_id']]; obj=protocol.parse(row.get('response'))
                 if row.get('reporting_placeholder'):
@@ -53,7 +58,7 @@ def main():
                     category='invalid_json'
                 elif not scoring.valid_schema(obj,task):
                     category='invalid_schema'
-                elif indicators(record,row,task)[indicator]:
+                elif protocol.score([record],[row],task)['metrics'][indicator]:
                     category='valid_correct'
                 else:
                     category='valid_wrong'

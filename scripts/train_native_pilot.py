@@ -8,15 +8,20 @@ import os
 from collections import Counter
 from pathlib import Path
 
-from experiments.native_supervision import collate, encode
+from experiments.native_supervision import collate, encode, training_image
 from go_mllm_bench.utils import iter_jsonl, sha256_file
 
 
-def main():
+def parse_args():
     p = argparse.ArgumentParser()
     for name in ('release', 'model', 'output', 'config', 'arm'):
         p.add_argument('--' + name, required=True)
-    args = p.parse_args()
+    p.add_argument('--dry-run', action='store_true', help='Check annotations and PNGs without loading weights')
+    return p.parse_args()
+
+
+def main(args=None):
+    args = args or parse_args()
     release, model_path, out = (Path(x).resolve() for x in (args.release, args.model, args.output))
     config = json.loads(Path(args.config).read_text()); arm = args.arm
     if arm not in config['arms'] or out.exists():
@@ -28,9 +33,13 @@ def main():
     rows = list(iter_jsonl(annotation))
     if len(rows) != manifest['annotations'][arm]['examples']:
         raise ValueError('Annotation count mismatch')
-    for row in {r['id']: r for r in rows}.values():
-        if sha256_file(release / row['image_path']) != row['image_sha256']:
+    images = {(row['image_path'], row['image_sha256']) for row in rows}
+    for image_path, expected_hash in images:
+        if sha256_file(training_image(release, image_path)) != expected_hash:
             raise ValueError('Image hash mismatch')
+    if args.dry_run:
+        print(json.dumps({'arm': arm, 'examples': len(rows), 'images': len(images), 'seed': config['seed']}))
+        return
     import torch
     import transformers
     import peft

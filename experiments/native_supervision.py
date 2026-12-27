@@ -3,10 +3,20 @@ import json
 from pathlib import Path
 
 
+def training_image(release, image_path):
+    """Accept both the original per-cohort layout and the shared public PNG pool."""
+    release = Path(release)
+    local = release / image_path
+    if (not local.is_file() and release.name in {'cohort_2k', 'cohort_8k', 'cohort_20k'}
+            and Path(image_path).parent == Path('media')):
+        return release.parent / image_path
+    return local
+
+
 def messages(row, release, include_answer=True):
     result = [{'role': 'system', 'content': [{'type': 'text', 'text': row['system']}]},
               {'role': 'user', 'content': [
-                  {'type': 'image', 'image': str(Path(release) / row['image_path'])},
+                  {'type': 'image', 'image': str(training_image(release, row['image_path']))},
                   {'type': 'text', 'text': row['prompt']}]}]
     if include_answer:
         result.append({'role': 'assistant', 'content': [{'type': 'text', 'text': row['answer']}]})

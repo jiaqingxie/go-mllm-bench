@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .prompts import SYSTEM_PROMPT, build_prompt
+from .protocol_v02 import BUDGETS, VERSION
 from .utils import iter_jsonl, write_jsonl
 
 
@@ -77,24 +78,32 @@ def run_inference(
     limit: int | None = None,
     split: str | None = None,
     timeout: float = 180.0,
-    max_tokens: int = 1024,
+    max_tokens: int | None = None,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     records_path = Path(records_path).resolve()
     output_path = Path(output_path).resolve()
+    if max_tokens is None:
+        max_tokens = BUDGETS[task]
     existing: dict[str, dict[str, Any]] = {}
     if output_path.exists() and not dry_run:
-        existing = {str(row["position_id"]): row for row in iter_jsonl(output_path)}
+        for row in iter_jsonl(output_path):
+            pid = str(row["position_id"])
+            if pid in existing or any(row.get(k) != v for k, v in (
+                ("protocol", VERSION), ("task", task), ("modality", modality),
+                ("model", model), ("max_tokens", max_tokens),
+            )):
+                raise ValueError("Duplicate or incompatible saved prediction. Use a fresh output file.")
+            existing[pid] = row
 
     selected: list[dict[str, Any]] = []
     for record in iter_jsonl(records_path):
         if split is not None and record.get("split") != split:
             continue
-        if str(record.get("position_id")) in existing:
-            continue
         selected.append(record)
         if limit is not None and len(selected) >= limit:
             break
+    selected = [r for r in selected if str(r["position_id"]) not in existing]
 
     outputs = list(existing.values())
     errors = 0
@@ -133,6 +142,7 @@ def run_inference(
                 "response": None,
                 "error": f"{type(exc).__name__}: {exc}",
             }
+        row.update(protocol=VERSION, max_tokens=max_tokens)
         outputs.append(row)
         write_jsonl(output_path, outputs)
 
@@ -142,6 +152,8 @@ def run_inference(
         "task": task,
         "modality": modality,
         "model": model,
+        "system": SYSTEM_PROMPT,
+        "max_tokens": max_tokens,
         "selected": len(selected),
         "completed_total": len(outputs),
         "errors_this_run": errors,

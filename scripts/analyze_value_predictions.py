@@ -3,14 +3,54 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import numpy as np
 from go_mllm_bench import protocol_v02 as protocol
 from go_mllm_bench.utils import iter_jsonl, sha256_file
 import report_scoring_v02 as scoring
-from report_training_study import completed_validation, RUNTIME
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def validation_sources(path, release, base_meta, arm=None, seed=None):
+    records = list(iter_jsonl(release / 'validation/records.jsonl'))
+    refs = {r['position_id']: r for r in records}
+    rows = list(iter_jsonl(path / 'predictions.jsonl'))
+    meta = json.loads((path / 'run.json').read_text())
+    assert meta['status'] == 'complete' and (path / '.validation_succeeded').exists()
+    assert len(records) == 120 and len(rows) == 960
+    assert len({(r['position_id'], r['cell']) for r in rows}) == 960
+    assert meta['records_sha256'] == sha256_file(release / 'validation/records.jsonl') == base_meta['records_sha256']
+    assert meta['runner_sha256'] == sha256_file(ROOT / 'scripts/evaluate_native_validation.py')
+    for key in ('processor_args', 'attention', 'dtype', 'do_sample', 'max_new_tokens', 'weight_sha256', 'transformers'):
+        assert meta[key] == base_meta[key], key
+    train = None
+    if arm:
+        train = json.loads((path.parent / 'run.json').read_text())
+        info = json.loads((release / 'manifest.json').read_text())
+        assert train['config']['seed'] == seed and train['arm'] == arm
+        assert train['annotation_sha256'] == info['annotations'][arm]['sha256']
+        assert train['release_manifest_sha256'] == sha256_file(release / 'manifest.json')
+        assert train['global_step'] == math.ceil(info['annotations'][arm]['examples'] / 16)
+        assert train['truncations'] == 0 and train['native_prefix_checks'] == 16
+        assert train['adapter_sha256'] == meta['adapter_sha256'] == sha256_file(path.parent / 'adapter/adapter_model.safetensors')
+        if 'supervised_tokens' in info['annotations'][arm]:
+            assert sum(train['supervised_tokens_by_task'].values()) == info['annotations'][arm]['supervised_tokens']
+    for row in rows:
+        assert row['position_id'] in refs and row['cell'] in protocol.CELLS and not row.get('error')
+        task, modality = row['cell'].split(':')
+        assert (row['task'], row['modality']) == (task, modality)
+        text, image = protocol.prompt(refs[row['position_id']], task, modality, release / 'validation')
+        assert row['prompt_sha256'] == hashlib.sha256((protocol.SYSTEM + '\n' + text).encode()).hexdigest()
+        assert row['image_sha256'] == (sha256_file(image) if image else None)
+    scores = {}
+    for cell in protocol.CELLS:
+        selected = [r for r in rows if r['cell'] == cell]
+        assert {r['position_id'] for r in selected} == set(refs)
+        scores[cell] = scoring.score(records, selected, cell.split(':')[0])
+    assert scores == json.loads((path / 'summary.json').read_text())
+    return {f: sha256_file(path / f) for f in ('run.json', 'predictions.jsonl', 'summary.json')}
 
 
 def describe_values(records, predictions, constants):
@@ -73,15 +113,20 @@ def describe_values(records, predictions, constants):
 
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--output',required=True)
-    parser.add_argument('--study-report', required=True); args=parser.parse_args()
+    parser.add_argument('--study-report', required=True)
+    parser.add_argument('--artifacts-dir', type=Path, default=ROOT/'artifacts',
+                        help='Original reports, benchmark and training releases')
+    parser.add_argument('--runtime-dir', type=Path, default=ROOT/'runtime',
+                        help='Original validation runs and checkpoints')
+    args=parser.parse_args()
     out=Path(args.output)
     if out.exists(): raise ValueError('New snapshot required')
-    report_dir=ROOT/'artifacts/reports/bench300_20260906_v4'
+    report_dir=args.artifacts_dir/'reports/bench300_20260906_v4'
     benchmark=json.loads((report_dir/'report.json').read_text())
-    record_path=ROOT/'artifacts/go_mllm_bench_v1/records.jsonl'
+    record_path=args.artifacts_dir/'go_mllm_bench_v1/records.jsonl'
     assert sha256_file(record_path)==benchmark['records_sha256']
     records=list(iter_jsonl(record_path))
-    training_path=ROOT/'artifacts/training_scale20k_v1_20260906/train_records.jsonl'
+    training_path=args.artifacts_dir/'training_scale20k_v1_20260906/train_records.jsonl'
     train=list(iter_jsonl(training_path))
     constants={'win_mean':float(np.mean([r['target']['black_winrate'] for r in train])),
         'win_median':float(np.median([r['target']['black_winrate'] for r in train])),
@@ -108,20 +153,20 @@ def main():
             result['benchmark300'][slug][modality]=describe_values(records,rows,constants)
             result['sources'][slug+':'+modality]=sha256_file(path)
     study=json.loads(Path(args.study_report).read_text())
-    release=ROOT/'artifacts/training_pilot_2k_v1_20260906'
-    base=RUNTIME/'artifacts/runs/pilot2k_v1_B0_val120_0906'
+    release=args.artifacts_dir/'training_pilot_2k_v1_20260906'
+    base=args.runtime_dir/'artifacts/runs/pilot2k_v1_B0_val120_0906'
     base_meta=json.loads((base/'run.json').read_text())
     for label, source in study['complete'].items():
         if label=='B0': path=base; rel=release; arm=seed=None
         else:
             scale,arm,seed_label=label.split(':'); seed=int(seed_label[4:])
             folder={'2k':'pilot2k_v1_0906','8k':'scale8k_v1_0906','20k':'scale20k_3seed_v1_0906'}[scale]
-            rel=ROOT/'artifacts'/({'2k':'training_pilot_2k_v1_20260906','8k':'training_scale8k_v1_20260906','20k':'training_scale20k_v1_20260906'}[scale])
-            path=RUNTIME/'checkpoints'/folder/arm
+            rel=args.artifacts_dir/({'2k':'training_pilot_2k_v1_20260906','8k':'training_scale8k_v1_20260906','20k':'training_scale20k_v1_20260906'}[scale])
+            path=args.runtime_dir/'checkpoints'/folder/arm
             if scale=='20k': path/=seed_label
             path/='validation'
-        audited,_=completed_validation(path,rel,base_meta,arm,seed)
-        assert audited['source_sha256']==source['source_sha256']
+        if validation_sources(path,rel,base_meta,arm,seed) != source['source_sha256']:
+            raise ValueError(f'Validation source mismatch for {label}')
         refs=list(iter_jsonl(rel/'validation/records.jsonl')); rows=list(iter_jsonl(path/'predictions.jsonl'))
         result['development120'][label]={m:describe_values(refs,[r for r in rows if r['cell']=='katago:'+m],constants) for m in ('image','board_text','sgf')}
         result['sources'][label]=source['source_sha256']

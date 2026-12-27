@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .prompts import SYSTEM_PROMPT, build_prompt
+from .protocol_v02 import BUDGETS, VERSION
 from .utils import iter_jsonl, write_jsonl
 
 
@@ -18,7 +19,7 @@ def run_hf_inference(
     adapter_path: str | Path | None = None,
     limit: int | None = None,
     split: str | None = None,
-    max_new_tokens: int = 1024,
+    max_new_tokens: int | None = None,
     min_pixels: int = 200704,
     max_pixels: int = 802816,
     attention: str = "flash_attention_2",
@@ -44,15 +45,18 @@ def run_hf_inference(
     records_path = Path(records_path).resolve()
     output_path = Path(output_path).resolve()
     model_path = Path(model_path).resolve()
+    if max_new_tokens is None:
+        max_new_tokens = BUDGETS[task]
+    identity = dict(protocol=VERSION, task=task, modality=modality, model=str(model_path),
+                    adapter=str(Path(adapter_path).resolve()) if adapter_path else None,
+                    max_new_tokens=max_new_tokens)
     existing: dict[str, dict[str, Any]] = {}
     if output_path.exists():
-        # Resume completed generations, but retry rows that only record an
-        # exception from an earlier run.
-        existing = {
-            str(row["position_id"]): row
-            for row in iter_jsonl(output_path)
-            if row.get("response") is not None and not row.get("error")
-        }
+        for row in iter_jsonl(output_path):
+            pid = str(row["position_id"])
+            if pid in existing or any(row.get(k) != v for k, v in identity.items()):
+                raise ValueError("Duplicate or incompatible saved prediction. Use a fresh output file.")
+            existing[pid] = row
 
     load_started = time.perf_counter()
     model = AutoModelForImageTextToText.from_pretrained(
@@ -115,6 +119,7 @@ def run_hf_inference(
                 add_generation_prompt=True,
                 return_dict=True,
                 return_tensors="pt",
+                enable_thinking=False,
             )
             inputs = inputs.to(model.device)
             with torch.inference_mode():
@@ -151,6 +156,7 @@ def run_hf_inference(
                 "error": f"{type(exc).__name__}: {exc}",
                 "latency_seconds": time.perf_counter() - started,
             }
+        row.update(identity)
         outputs.append(row)
         write_jsonl(output_path, outputs)
 

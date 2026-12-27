@@ -1,13 +1,11 @@
 import copy
 import json
 from collections import defaultdict
-from pathlib import Path
 import pytest
 from build_tracking_pilot import transitions_agree
 from run_tracking_pilot import update_prompt
 from go_mllm_bench.utils import iter_jsonl, sha256_file, canonical_state_hash
 
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_sparse_history_transition_includes_every_move():
@@ -33,10 +31,8 @@ def test_carry_never_silently_repairs_invalid_previous_answer():
     assert 'B D4' in carry and 'B D4' in oracle
 
 
-def test_tracking_release_integrity_and_disjoint_games():
-    release = ROOT / 'artifacts/tracking_pilot6_v1_20260906'
-    if not release.exists():
-        pytest.skip('Tracking data release not yet successfully built')
+def test_tracking_release_integrity_and_disjoint_games(release_path, static_splits):
+    release = release_path("benchmark/tracking_6", "tracking_pilot6_v1_20260906")
     info = json.loads((release / 'manifest.json').read_text())
     assert sha256_file(release / 'records.jsonl') == info['records_sha256']
     rows = list(iter_jsonl(release / 'records.jsonl')); games = defaultdict(list)
@@ -48,9 +44,6 @@ def test_tracking_release_integrity_and_disjoint_games():
     for frames in games.values():
         transitions_agree(frames)
     states = {canonical_state_hash(r['board'], r['to_play']) for r in rows}
-    for source in ('go_mllm_bench_v1/records.jsonl', 'diagnostic_dev12_20260906/records.jsonl',
-                   'training_pilot_2k_v1_20260906/train_records.jsonl',
-                   'training_pilot_2k_v1_20260906/validation/records.jsonl'):
-        other = list(iter_jsonl(ROOT / 'artifacts' / source))
+    for other in static_splits[1]:
         assert not set(games) & {r['game_id'] for r in other}
         assert not states & {canonical_state_hash(r['board'], r['to_play']) for r in other}

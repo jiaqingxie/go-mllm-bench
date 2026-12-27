@@ -146,7 +146,7 @@ def prepare(out, design, smoke=False):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--output-dir',required=True,type=Path)
-    parser.add_argument('--design-dir',type=Path,default=project_root()/'runs/experiments/rebuttal_engine_state_policy_design')
+    parser.add_argument('--design-dir',type=Path)
     parser.add_argument('--smoke',action='store_true')
     a=parser.parse_args()
-    prepare(a.output_dir,a.design_dir,a.smoke)
+    prepare(a.output_dir,a.design_dir or project_root()/'runs/experiments/rebuttal_engine_state_policy_design',a.smoke)

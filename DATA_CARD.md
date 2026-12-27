@@ -32,7 +32,7 @@ All human game positions originate from **Joe's Go Database (JGDB)** (`https://p
 
 | Split Directory | Rows / Examples | Distinct Games | Images | Description |
 | --- | ---: | ---: | ---: | --- |
-| `training/static_sft/media` | — | 20,120 | 20,120 PNG (768×768) | Deduplicated shared image pool for `cohort_2k`, `cohort_8k`, `cohort_20k`, and `validation_120` |
+| `training/static_sft/media` | — | 20,120 | 20,120 PNG (768×768) | Shared pool extracted from Parquet with unpack_training_media.py for `cohort_2k`, `cohort_8k`, `cohort_20k`, and `validation_120` |
 | `training/static_sft/cohort_2k` | B1-E: 2k, B1-U: 4k, B2: 2k, B3: 4k | 2,000 | shared | Nested 2k SFT cohort (`B1E`, `B1U`, `B2`, `B3`, `train_records`) |
 | `training/static_sft/cohort_8k` | B1-E: 8k, B1-U: 16k, B1-T: 33,002, B2: 8k, B3: 16k | 8,000 | shared | Nested 8k SFT cohort including target-token-matched `B1T` |
 | `training/static_sft/cohort_20k` | B1-E: 20k, B1-U: 40k, B1-T: 82,464, B2: 20k, B3: 40k | 20,000 | shared | Nested 20k SFT cohort including seed 42/43/44 configs |
@@ -41,7 +41,8 @@ All human game positions originate from **Joe's Go Database (JGDB)** (`https://p
 
 ## 3. Leakage Exclusion & Disjointness
 
-- All 300 primary benchmark games, all D4-symmetrically equivalent `(board, side_to_play)` states, the 120 validation games, the 6 tracking games, the 1,000 fresh games, and all update evaluation games are strictly disjoint from every training split.
+- The 300 primary games and 1,000 additional games share no game IDs or D4-equivalent scored states with either static or update training. A state includes the board and the side to play. The 2k and 8k static cohorts are nested within the 20k cohort.
+- The style panel reuses 120 games from the 1,000-game panel. Marker and renderer probes use the same 120 validation games. Natural ko cases share games with the enriched update panel, and the five closed-loop starts come from the 12 robustness games. These paired probes should be grouped by source game when pooling results.
 - Note on scope: all natural games come from the JGDB source pool, and the primary 300-game set was exposed during benchmark development (though excluded from training and checkpoint selection); pretraining overlap with public Go databases is unknown.
 
 ## 4. Strict Evaluation Contract
@@ -50,4 +51,4 @@ All human game positions originate from **Joe's Go Database (JGDB)** (`https://p
 - **T2 (`last_move`):** JSON object `{"last_move": "<GTP coord or PASS>"}`.
 - **T3 (`human_next_move`):** JSON object `{"human_next_move": "<GTP coord or PASS>"}`.
 - **T4 (`katago`):** JSON object `{"best_move": ..., "top_moves": [...], "black_winrate": float in [0,1], "black_score_lead": finite float}`.
-- **Strict scoring:** Raw JSON only; prose, Markdown fences, extra keys, malformed dimensions, and nonfinite values fail validation and score 0 in every denominator. No answer is repaired.
+- **Strict scoring** requires a single JSON object with the specified keys. The first of 1–5 distinct top moves must match the best move. Extra or duplicate keys, prose, Markdown fences, malformed dimensions and nonfinite numbers fail validation. Missing and invalid outputs count as failures for accuracy and Hit@5. Value errors are conditional on valid responses and reported with coverage.

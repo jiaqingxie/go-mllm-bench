@@ -6,10 +6,9 @@ from pathlib import Path
 from typing import Any
 
 
-SYSTEM_PROMPT = (
-    "You are a Go position analyst. Use GTP coordinates (columns skip I). "
-    "Return only the requested strict JSON and no markdown or explanation."
-)
+from . import protocol_v02 as protocol
+
+SYSTEM_PROMPT = protocol.SYSTEM
 
 TASK_INSTRUCTIONS = {
     "board": (
@@ -58,6 +57,11 @@ def build_prompt(
     if task in {"board", "last_move"} and modality != "image":
         raise ValueError(f"{task} is defined only for image input")
 
+    # The published release embeds the verified prefix and last move.
+    # Keep the filesystem-based reader for legacy corpus exports only.
+    if "clean_sgf" in record:
+        return protocol.prompt(record, task, modality, Path(record_path).resolve().parent)
+
     instruction = TASK_INSTRUCTIONS[task]
     metadata = _metadata(record)
     if modality == "image":
@@ -79,6 +83,10 @@ def target_for_task(record: dict[str, Any], task: str, record_path: str | Path) 
     if task == "board":
         return {"board": record["board"]}
     if task == "last_move":
+        if "last_move" in record:
+            return {"last_move": record["last_move"]}
+        if "clean_sgf" in record:
+            return {"last_move": last_move_from_sgf(record["clean_sgf"])}
         sgf_path = resolve_media_path(record_path, str(record["sgf_path"]))
         return {"last_move": last_move_from_sgf(sgf_path.read_text(encoding="utf-8"))}
     if task == "human":

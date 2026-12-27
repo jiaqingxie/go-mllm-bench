@@ -1,7 +1,6 @@
 import pytest
 from experiments.agent_environment import GoEnvironment,InvalidAction,ToolBudget
 from go_mllm_bench.rules_v02 import key,board_rows
-from go_mllm_bench.utils import iter_jsonl
 
 
 def test_occupied_move_is_not_repaired_or_applied():
@@ -70,13 +69,8 @@ def test_multistone_self_capture_is_allowed_if_state_is_new():
     env.play('B1'); assert env.board.get(0,0) is None and env.board.get(0,1) is None
 
 
-def test_replay_and_legality_match_all_disjoint_development_records():
-    from pathlib import Path
-    import pytest
-    path = Path('artifacts/diagnostic_dev12_20260906/records.jsonl')
-    if not path.exists():
-        pytest.skip('Requires downloaded dataset artifact')
-    for record in iter_jsonl(path):
+def test_replay_and_legality_match_all_disjoint_development_records(diagnostic_records):
+    for record in diagnostic_records:
         env=GoEnvironment.from_record(record)
         assert board_rows(env.board)==record['board']
         assert set(env.legal_moves())==set(record['legal_moves'])

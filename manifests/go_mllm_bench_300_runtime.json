@@ -1,0 +1,21 @@
+{
+  "code_sha256": {
+    "scripts/build_frozen_static.py": "3b5c4ee80db243828e13dd01f9c371fc40a71827dbfa9199ce5f9e4b4fe57b08",
+    "scripts/run_frozen_matrix.py": "6e59292c9968616622fa02fcc922fc43eef7bff6d4cc02ed369983fb7e32dbd2",
+    "src/go_mllm_bench/__init__.py": "ca2f2330d75ea2fb8cbf4ab62b6fa7cc88aaf668dc7de39cb4586b68c283fa5a",
+    "src/go_mllm_bench/__main__.py": "e014c07c71c5daede3fe8520fd696eaaed07cb19d77c01c14147273d0f9ed71b",
+    "src/go_mllm_bench/cli.py": "53e5de3b059abe3e0602cb7cae1971aa2e87c9cd3a0301c8d2ed8f7484d6677b",
+    "src/go_mllm_bench/data.py": "15e61a4113ffd6e136a8c8ee1af6779b6abe018c35a26d266cae468bd03ecf9c",
+    "src/go_mllm_bench/export.py": "d25ecafdf0168fe8a11bb3c3988ba29c8264598bc16f81d1948a9791cf9f936c",
+    "src/go_mllm_bench/frozen.py": "02dae4cee55bb2cf65c2bb5263ef97063ecba50db7f22e90ceba068b0ca3e61b",
+    "src/go_mllm_bench/hf_inference.py": "b9895741cc21c71f7f09633cf3acba19c20d1bafd1f9850008d937ce4b5b0403",
+    "src/go_mllm_bench/inference.py": "9a6b548d7c0ca58a256d1372c226177672d1fd9de5a3e0402d149a5a2e53b958",
+    "src/go_mllm_bench/metrics.py": "9a8f0c906221e0815da398ce09c0c08461d4517b44b15daf6de4476a23cef9ed",
+    "src/go_mllm_bench/prompts.py": "e3df9bb210fceedd8d8f24c2b6ee2b2d45d189420db9a9657421c400fd49e93f",
+    "src/go_mllm_bench/protocol_v02.py": "bfee998051213d419860ea9c149a3d60452debe011b2a0b4cf4a7cf6620d1772",
+    "src/go_mllm_bench/rules_v02.py": "0d537b9a117fba3af5a09bd49ff17f693ccd9f37d32ed313574e6a22fa4842c9",
+    "src/go_mllm_bench/utils.py": "ebe885b72b4ea56e044539618a00eeca5d95054a29dce0dd187920d240fb65e7"
+  },
+  "manifest_sha256": "12fab2f6e11f2d997fe9e8a15bed73e49a1a1b269247c189a90565db17e7dac5",
+  "version": "1.0.1"
+}

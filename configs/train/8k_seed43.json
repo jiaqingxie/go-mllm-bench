@@ -1,0 +1,49 @@
+{
+  "model": "Qwen3-VL-4B-Instruct",
+  "seed": 43,
+  "arms": [
+    "B1E",
+    "B1U",
+    "B2",
+    "B3",
+    "B1T"
+  ],
+  "train_positions": 8000,
+  "validation_positions": 120,
+  "epochs": 1,
+  "batch_size": 2,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.03,
+  "scheduler": "cosine",
+  "max_sequence_length": 4096,
+  "truncation_policy": "fail, never truncate or drop a sample",
+  "min_pixels": 200704,
+  "max_pixels": 802816,
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "lora_target": "language-model self-attention q_proj/k_proj/v_proj/o_proj only",
+  "vision_encoder_and_merger": "frozen",
+  "training_attention": "sdpa",
+  "evaluation_attention": "sdpa",
+  "precision": "bfloat16",
+  "loss": "mean assistant-target token loss per microbatch; all prompt/image/padding masked",
+  "checkpoint_rule": "final epoch only, fixed before observations; no best-on-test selection",
+  "validation_cells": [
+    "board:image",
+    "last_move:image",
+    "human:image",
+    "human:board_text",
+    "human:sgf",
+    "katago:image",
+    "katago:board_text",
+    "katago:sgf"
+  ],
+  "primary_endpoints": [
+    "exact_board_accuracy",
+    "image_teacher_hit_at_5"
+  ],
+  "token_control": "B1T: closest whole-example engine prefix to B3 supervised tokens; not update/compute matched"
+}

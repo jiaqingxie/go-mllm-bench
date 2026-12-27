@@ -42,15 +42,15 @@ def verify_checksums(root: Path, require_all: bool) -> tuple[int, int, list[str]
     return checked, skipped, errors
 
 
-def verify_parquet_splits(root: Path) -> list[str]:
+def verify_parquet_splits(root: Path, require_all: bool = False) -> list[str]:
     errors: list[str] = []
     data_dir = root / "data"
     if not data_dir.exists():
-        return errors
+        return ["Missing data/ directory"] if require_all else errors
     try:
         import pyarrow.parquet as pq
     except ImportError:
-        return errors
+        return ["Install pyarrow to verify the Parquet files"]
 
     expected_counts = {
         "benchmark_300/test": 300,
@@ -73,7 +73,15 @@ def verify_parquet_splits(root: Path) -> list[str]:
         cfg, split = prefix.split("/")
         shards = sorted((data_dir / cfg).glob(f"{split}-*.parquet"))
         if not shards:
+            if require_all:
+                errors.append(f"Missing Parquet split: {prefix}")
             continue
+        if prefix == "train_static_sft/validation_120":
+            for shard in shards:
+                for field in ("question_board", "question_katago"):
+                    values = pq.read_table(shard, columns=[field])[field].to_pylist()
+                    if any(not value or not value.strip() for value in values):
+                        errors.append(f"Empty {field} in {shard.name}")
         total = sum(pq.read_metadata(s).num_rows for s in shards)
         if total != expected:
             errors.append(f"Parquet row mismatch for {prefix}: expected {expected}, got {total}")
@@ -132,7 +140,7 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(args.dataset_dir).resolve()
     checked, skipped, errs = verify_checksums(root, args.require_all)
-    errs.extend(verify_parquet_splits(root))
+    errs.extend(verify_parquet_splits(root, args.require_all))
     errs.extend(verify_raw_jsonls(root))
     print(f"Verified {checked} checksummed files (skipped {skipped} absent optional files).")
     if errs:

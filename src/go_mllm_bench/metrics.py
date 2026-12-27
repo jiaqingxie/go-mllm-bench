@@ -7,7 +7,6 @@ import statistics
 from collections import defaultdict
 from typing import Any, Iterable
 
-from .prompts import target_for_task
 from .utils import is_valid_board
 
 
@@ -201,7 +200,12 @@ def _ndcg_at_five(predicted: list[str], expected: list[str]) -> float:
 
 
 def _valid_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except OverflowError:
+        return False
 
 
 def _valid_katago_schema(payload: dict[str, Any] | None) -> bool:
@@ -305,6 +309,8 @@ def evaluate_move(
     references: list[dict[str, Any]], predictions: dict[str, dict[str, Any]], task: str,
     record_path: str,
 ) -> dict[str, Any]:
+    from .prompts import target_for_task
+
     field = "human_next_move" if task == "human" else "last_move"
     eligible: list[tuple[dict[str, Any], str]] = []
     for record in references:

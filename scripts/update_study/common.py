@@ -12,8 +12,8 @@ import random
 import sys
 
 REPO = Path(__file__).resolve().parent
-for directory in (REPO / 'vendor', REPO / 'vendor/src', REPO / 'vendor/scripts'):
-    sys.path.insert(0, str(directory))
+ROOT = REPO.parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 
 from go_mllm_bench import protocol_v02 as protocol
 from go_mllm_bench.utils import sha256_file
@@ -65,15 +65,17 @@ def logger_for(out):
 
 
 def fingerprint():
-    manifest = json.loads((REPO / 'vendor_manifest.json').read_text())
+    # Verify the shared public sources instead of a private vendor tree.
+    lock = ROOT / 'manifests/update_runtime.json'
+    manifest = json.loads(lock.read_text())
     for name, expected in manifest['files_sha256'].items():
-        if sha256_file(REPO / 'vendor' / name) != expected:
-            raise ValueError('Frozen vendor snapshot modified: ' + name)
+        if sha256_file(ROOT / name) != expected:
+            raise ValueError('Frozen support code modified: ' + name)
     return {
         'code_sha256': {p.name: sha256_file(p) for p in sorted(REPO.glob('*.py'))},
         'support_sha256': {p.name: sha256_file(p) for p in sorted(REPO.iterdir())
                            if p.is_file() and p.suffix in ('.sh', '.txt')},
-        'vendor_manifest_sha256': sha256_file(REPO / 'vendor_manifest.json'),
+        'support_manifest_sha256': sha256_file(lock),
         'original_update_prompt_source_sha256': manifest['files_sha256']['scripts/run_tracking_pilot.py'],
         'system_sha256': digest_text(protocol.SYSTEM),
     }
@@ -88,6 +90,11 @@ def manifest_receipt(path, required=False):
     """Validate builder-frozen file bytes, without interpreting its scientific labels."""
     path = Path(path)
     manifest = path.parent / 'manifest.json'
+    if not manifest.exists() and path.stem in {
+        'update_train', 'update_validation', 'update_representative',
+        'update_enriched', 'rule_history_challenge',
+    }:
+        manifest = ROOT / 'manifests/update_data_manifest.json'
     if not manifest.exists():
         if required:
             raise ValueError('Frozen data manifest required: ' + str(manifest))

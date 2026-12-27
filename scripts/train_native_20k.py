@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Three-seed20k entry; immutable pilot optimization and native-label assertions."""
-import argparse
 import json
 from pathlib import Path
 from go_mllm_bench.utils import sha256_file
@@ -8,10 +7,7 @@ import train_native_pilot as pilot
 
 
 def main():
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument('--output', required=True); parser.add_argument('--release', required=True)
-    parser.add_argument('--config', required=True); parser.add_argument('--arm', required=True)
-    args, _ = parser.parse_known_args()
+    args = pilot.parse_args()
     out = Path(args.output)
     if out.exists():
         raise ValueError('Existing scale output; no implicit overwrite/resume')
@@ -32,8 +28,9 @@ def main():
 
     pilot.encode = counted_encode
     try:
-        pilot.main()
+        pilot.main(args)
     finally:
+        pilot.encode = original_encode
         if out.exists():
             fingerprint = {'scale_entry_sha256': sha256_file(__file__),
                 'base_trainer_sha256': sha256_file(pilot.__file__),
@@ -41,6 +38,8 @@ def main():
                 'config_sha256': sha256_file(args.config), 'arm': args.arm,
                 'planned_supervised_tokens': info['annotations'][args.arm]['supervised_tokens']}
             (out / 'scale_fingerprint.json').write_text(json.dumps(fingerprint, indent=2) + '\n')
+    if args.dry_run:
+        return
     result = json.loads((out / 'run.json').read_text())
     if sum(result['supervised_tokens_by_task'].values()) != info['annotations'][args.arm]['supervised_tokens']:
         raise ValueError('Cumulative token exposure mismatch')

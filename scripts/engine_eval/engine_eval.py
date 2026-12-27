@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 sys.dont_write_bytecode = True
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(Path(__file__).parent/'vendor/python'), str(ROOT / 'src'), str(ROOT / 'scripts')]
 import numpy as np
 from sgfmill import sgf, sgf_moves
@@ -295,14 +295,17 @@ def run_queries(queries, out, backend='cpu', concurrency=1, eigen_threads=4, tim
     snapshot=out/'runner_snapshot.py'
     if snapshot.exists() and sha(snapshot)!=sha(__file__):raise ValueError('Runner snapshot changed')
     snapshot.write_bytes(Path(__file__).read_bytes())
+    vendor_manifest = Path(__file__).parent / 'vendor/python/DEPENDENCIES.json'
     fingerprint = {'binary_sha256':sha(binary), 'launcher_sha256':sha(launcher), 'network_sha256':sha(NETWORK),
                    'config_sha256':sha(cfg), 'queries_sha256':sha(out/'queries.jsonl'), 'backend':backend,
                    'version_stdout':version.stdout, 'version_stderr':version.stderr,
                    'code_sha256':sha(__file__), 'cpu_affinity':sorted(os.sched_getaffinity(0)),
                    'CUDA_VISIBLE_DEVICES':env.get('CUDA_VISIBLE_DEVICES'),
                    'gpu_inventory':gpu_info,'python_version':sys.version,'numpy_version':np.__version__,
-                   'vendored_sgfmill_manifest_sha256':sha(Path(__file__).parent/'vendor/python/DEPENDENCIES.json'),
+                   'vendored_sgfmill_manifest_sha256':sha(vendor_manifest) if vendor_manifest.is_file() else None,
                    'search_randomness':'v1.18.1 analysis engine internally seeds search; nnRandomize=false, but bitwise rerun equivalence is not claimed.'}
+    if not vendor_manifest.is_file():
+        fingerprint['sgfmill_sha256'] = {p.name: sha(p) for p in sorted(Path(sgf.__file__).parent.glob('*.py'))}
     save(out/'fingerprint.json',fingerprint)
     rawpath = out/'raw_responses.jsonl'
     existing = read_jsonl(rawpath) if rawpath.exists() else []
